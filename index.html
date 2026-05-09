@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+  body { margin: 0; background: #ffc1e3; overflow: hidden; display: flex; justify-content: center; align-items: center; height: 100vh; }
+  .video-container { text-align: center; }
+  /* The Heart Animation */
+  .heart { font-size: 50px; position: absolute; animation: float 4s infinite linear; }
+  @keyframes float {
+    0% { transform: translateY(100vh) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+  }
+  h1 { font-family: 'cursive'; color: white; text-shadow: 2px 2px #ff4081; font-size: 4rem; animation: zoom 2s infinite alternate; }
+  @keyframes zoom { from { transform: scale(1); } to { transform: scale(1.1); } }
+</style>
+</head>
+<body>
+  <div class="video-container">
+    <h1>Happy Mother's Day!</h1>
+    <p style="color: white; font-size: 1.5rem;">The world is better because of you.</p>
+  </div>
+
+  <script>
+    // Create floating hearts automatically
+    setInterval(() => {
+      const heart = document.createElement('div');
+      heart.innerHTML = '❤️';
+      heart.className = 'heart';
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.animationDuration = (Math.random() * 3 + 2) + 's';
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 5000);
+    }, 300);
+  </script>
+</body>
+</html>
